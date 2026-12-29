@@ -2,11 +2,13 @@ import streamlit as st
 import pandas as pd
 import joblib
 from datetime import datetime
+from pathlib import Path
 
 # Load saved models
-parking_models = joblib.load("parking_prediction_models.pkl")
-parking_facilities = joblib.load("parking_facilities.pkl")
+BASE_DIR = Path(__file__).resolve().parent
 
+parking_models = joblib.load(BASE_DIR / "parking_prediction_models.pkl")
+parking_facilities = joblib.load(BASE_DIR / "parking_facilities.pkl")
 classification_model = parking_models["classification_model"]
 regression_model = parking_models["regression_model"]
 st.set_page_config(
